@@ -86,8 +86,10 @@ Run `npm run query` on its own to regenerate the JSON.
   and route modifier are mostly empty.
 - `lines.csv`: line → authority (CTA/PACE), vehicle type, alias.
 - `course-schedule.csv`: weekly class meetings (no Friday classes).
-- `timestamps` has one more day than `vehicles`, so joins between them drop
-  a day.
+- `timestamps` and `vehicles` cover the same 40 days. If they ever disagree,
+  look for mistyped dates in `vehicles.csv` (Oct 8 rides were once dated
+  Oct 7). Fix them in the collection spreadsheet too, or the next export
+  brings the error back.
 - Route usage: to campus is almost always `226 → Blue Line`. Returns vary:
   `Blue Line →` 226 (most), 100, 85A, or 270.
 
