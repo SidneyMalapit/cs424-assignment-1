@@ -35,6 +35,8 @@ Vite + TypeScript + Vega-Lite (rendered with `vega-embed`), with two pages:
 
 - `index.html` → `src/pages/dashboard.ts`: the main dashboard, a CSS grid with
   at most two columns (one below 1040px)
+- On both pages, each chart sits in a `<section class="chart-section">` with
+  an `<h2>` title. Specs don't set their own titles.
 - `exploratory.html` → `src/pages/exploratory.ts`: exploratory charts
 
 Data flows through DuckDB at build time, not in the browser:

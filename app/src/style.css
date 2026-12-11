@@ -71,6 +71,6 @@ main.dashboard {
   }
 }
 
-main.dashboard > .chart-container {
+main.dashboard .chart-container {
   min-width: 480px;
 }

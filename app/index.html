@@ -11,9 +11,20 @@
       <h1>Commute Visualization Dashboard</h1>
     </header>
     <main class="dashboard">
-      <div class="chart-container" id="vis-commute-timeline"></div>
-      <div class="chart-container" id="vis-course-schedule"></div>
-      <div class="chart-container" id="vis-commute-heatmap"></div>
+      <section class="chart-section">
+        <h2>Commute timeline</h2>
+        <div class="chart-container" id="vis-commute-timeline"></div>
+      </section>
+
+      <section class="chart-section">
+        <h2>Weekly course schedule</h2>
+        <div class="chart-container" id="vis-course-schedule"></div>
+      </section>
+
+      <section class="chart-section">
+        <h2>Commute heatmap</h2>
+        <div class="chart-container" id="vis-commute-heatmap"></div>
+      </section>
     </main>
     <script type="module" src="/src/pages/dashboard.ts"></script>
   </body>
