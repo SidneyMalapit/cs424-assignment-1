@@ -57,6 +57,17 @@ header {
   background: #e5e7eb;
 }
 
+/* Several nav links side by side, top right of the header */
+.nav-links {
+  float: right;
+  display: flex;
+  gap: 8px;
+}
+
+.nav-links .nav-link {
+  float: none;
+}
+
 /* Dashboard: at most two charts per row, one per row on narrow screens */
 main.dashboard {
   display: grid;
