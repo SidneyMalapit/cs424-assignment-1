@@ -1,0 +1,126 @@
+# AGENTS.md
+
+Context for coding agents working in this repo. **Keep this file up to date:
+whenever you add, remove, or change a chart, query, convention, or plan, update
+the relevant section here in the same commit.**
+
+## Project
+
+CS 424 (data visualization) coursework. The author collects personal commute
+data (home ↔ UIC campus by PACE/CTA bus and the CTA Blue Line) and visualizes
+it in a small web app.
+
+Domain questions the charts are designed around (from
+`assignment-1/docs/PROCESS_DOCUMENTATION.md`):
+
+- **Q1:** How long am I away from home on days I commute to campus?
+- **Q2:** Which routes end up taking the longest?
+- **Q3:** Are certain days more prone to variation in my commute?
+- **Q4:** How much downtime do I usually have before my first class of the day?
+
+## Repo layout
+
+- `app/`: the current app (the active rewrite, on branch `rewrite`)
+- `app-legacy/`: the previous app, kept for reference. Don't modify it.
+- `assignment-*/docs/`: write-ups and sketches. `assignment-1/docs/img/` has
+  the hand-drawn chart designs (e.g. `refined-heatmap.jpeg`,
+  `refined-gantt-like.jpeg`) that charts are implemented from.
+- `assignment-1/final-*.csv`: the dataset **as submitted for assignment 1**,
+  frozen. The live, growing dataset is `app/data/*.csv`. Don't treat these
+  two sets of files as copies of each other.
+
+## App architecture (`app/`)
+
+Vite + TypeScript + Vega-Lite (rendered with `vega-embed`), with two pages:
+
+- `index.html` → `src/pages/dashboard.ts`: the main dashboard, a CSS grid with
+  at most two columns (one below 1040px)
+- `exploratory.html` → `src/pages/exploratory.ts`: exploratory charts
+
+Data flows through DuckDB at build time, not in the browser:
+
+1. `app/data/*.csv`: raw data exported from the collection spreadsheet
+2. `queries/shared/*.sql`: macros and views (`commutes`, `courses`, `rides`,
+   `lines`, plus helpers `to_minutes`, `hhmm`, `short_date`, `long_date`).
+   These run first and produce no output.
+3. `queries/*.sql`: one query per chart, run by `scripts/run-queries.ts`.
+   Each writes `public/data/<query-name>.json` (gitignored, regenerated).
+4. `src/charts/<name>-spec.ts`: a Vega-Lite spec exported as a `const` object
+   that loads `./data/<name>.json`
+
+`npm run dev` and `npm run build` run the queries first (`predev`/`prebuild`).
+Run `npm run query` on its own to regenerate the JSON.
+
+### Conventions
+
+- Do the data shaping (joins, durations, labels, grid filling) in SQL and keep
+  the specs to marks, encodings, and interaction. Reuse the shared views and
+  macros; add new shared ones to `queries/shared/views.sql`.
+- Name the query file and spec file after the chart: `queries/foo.sql` ↔
+  `src/charts/foo-spec.ts` ↔ container `#vis-foo`.
+- Each spec file starts with a comment explaining what the chart shows and
+  which query feeds it.
+- Specs use `"width": "container"` with `autosize: fit` unless the chart needs
+  fixed cell sizes (e.g. the heatmap uses `step` sizing for square cells).
+- Course colors live in `src/constants/course-colors.ts`, and stripe patterns
+  for class overlays in `src/styles/course-patterns.ts`. Reuse them.
+- Leg colors: To campus `#2563eb`, To home `#dc2626`.
+- Sequential scales use one hue, light → dark (blue ramp
+  `#cce3fd → #0e3d7e`). Mark missing data explicitly (gray `#ebedf0`)
+  instead of leaving a gap.
+- The author avoids line charts and interpolation, since collection days are
+  irregular. Prefer discrete marks (dots, bars, rects).
+- Font: ABC Areal Mono (`src/assets/fonts`), applied globally in
+  `src/style.css`.
+- Verify with `npx tsc --noEmit` and `npm run build` (the >500 kB chunk
+  warning is expected).
+
+## Data notes
+
+- `timestamps.csv`: one row per commute day with `leave home`,
+  `arrive school`, `leave school`, `arrive home`. Times are recorded only at
+  the ends of each leg, not per vehicle.
+- `vehicles.csv`: one row per vehicle ridden (`order`, line `name`,
+  `returning`, destination, `model number`, `route modifier`). The export is
+  padded with blank rows, and the `rides` view filters them out. Model number
+  and route modifier are mostly empty.
+- `lines.csv`: line → authority (CTA/PACE), vehicle type, alias.
+- `course-schedule.csv`: weekly class meetings (no Friday classes).
+- `timestamps` has one more day than `vehicles`, so joins between them drop
+  a day.
+- Route usage: to campus is almost always `226 → Blue Line`. Returns vary:
+  `Blue Line →` 226 (most), 100, 85A, or 270.
+
+## Current charts
+
+| Chart | Page | Query | Question |
+|---|---|---|---|
+| Commute timeline (Gantt-like, with class overlay) | dashboard | `commute-intervals`, `class-overlay` | Q1, Q4 |
+| Weekly course schedule | dashboard | `course-schedule` | context |
+| Commute heatmap (GitHub-style, weekday × week, tint = total minutes) | dashboard | `commute-heatmap` | Q3 |
+| Vehicle sequence per day | exploratory | `vehicle-sequence` | Q2 |
+| Line frequency (pie) | exploratory | `line-frequency` | context |
+| Commute legs, to campus vs. to home (grouped bars, weekday sort toggle) | exploratory | `commute-legs` | Q3 |
+
+## Planned / recommended charts
+
+Not yet implemented, in priority order:
+
+1. **Downtime before first class (Q4):** arrival minus that weekday's first
+   class start, one dot per day, with a zero line (negative = late). Can be
+   grouped by weekday.
+2. **Leg duration by route (Q2):** duration per leg grouped by line
+   sequence. Use individual dots, not box plots (alternate routes have only
+   1–4 days each).
+3. **Total commute by weekday dot plot (Q3):** a position-based companion to
+   the heatmap, with a median tick per weekday.
+4. **Time away from home (Q1):** bars aligned at zero, split into travel to
+   campus / on campus / travel home.
+5. **Departure time vs. duration scatter:** checks rush-hour effects.
+6. **Duration over the semester:** dots against date, unconnected.
+
+## Git
+
+- Conventional commits (`feat:`, `fix:`, `refactor:`, `style:`, …), kept
+  atomic: one logical change per commit.
+- Commit only when asked.
