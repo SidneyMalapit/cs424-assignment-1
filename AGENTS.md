@@ -28,6 +28,9 @@ Domain questions the charts are designed around (from
 - `assignment-1/final-*.csv`: the dataset **as submitted for assignment 1**,
   frozen. The live, growing dataset is `app/data/*.csv`. Don't treat these
   two sets of files as copies of each other.
+- `app/data/study/timestamps.csv`: a frozen snapshot (taken 2026-12-10, 40
+  days) used only by the Assignment 3 user study. **Never edit it or sync it
+  with the live data**: the study's expected answers depend on it.
 
 ## App architecture (`app/`)
 
