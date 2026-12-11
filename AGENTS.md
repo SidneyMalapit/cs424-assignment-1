@@ -36,11 +36,11 @@ Domain questions the charts are designed around (from
 
 Vite + TypeScript + Vega-Lite (rendered with `vega-embed`), with three pages:
 
-- `index.html` → `src/pages/dashboard.ts`: the main dashboard, a CSS grid with
-  at most two columns (one below 1040px)
-- On both pages, each chart sits in a `<section class="chart-section">` with
-  an `<h2>` title. Specs don't set their own titles.
+- `index.html` → `src/pages/dashboard.ts`: the **commute explorer**, the
+  final Assignment 4 interface (see below)
 - `exploratory.html` → `src/pages/exploratory.ts`: exploratory charts
+- Each chart sits in a titled section (`<h2>`) in the HTML. Specs don't set
+  their own titles.
 - `study.html` → `src/pages/study.ts`: the Assignment 3 user study page (see
   below)
 
@@ -50,10 +50,11 @@ Data flows through DuckDB at build time, not in the browser:
 2. `queries/shared/*.sql`: macros and views (`commutes`, `courses`, `rides`,
    `lines`, plus helpers `to_minutes`, `hhmm`, `short_date`, `long_date`).
    These run first and produce no output.
-3. `queries/*.sql`: one query per chart, run by `scripts/run-queries.ts`.
-   Each writes `public/data/<query-name>.json` (gitignored, regenerated).
+3. `queries/*.sql`: run by `scripts/run-queries.ts`. Each writes
+   `public/data/<query-name>.json` (gitignored, regenerated).
 4. `src/charts/<name>-spec.ts`: a Vega-Lite spec exported as a `const` object
-   that loads `./data/<name>.json`
+   that loads `./data/<name>.json`. Explorer specs (`src/charts/explorer/`)
+   instead read named datasets that the page fills (see below).
 
 `npm run dev` and `npm run build` run the queries first (`predev`/`prebuild`).
 Run `npm run query` on its own to regenerate the JSON.
@@ -63,14 +64,12 @@ Run `npm run query` on its own to regenerate the JSON.
 - Do the data shaping (joins, durations, labels, grid filling) in SQL and keep
   the specs to marks, encodings, and interaction. Reuse the shared views and
   macros; add new shared ones to `queries/shared/views.sql`.
-- Name the query file and spec file after the chart: `queries/foo.sql` ↔
-  `src/charts/foo-spec.ts` ↔ container `#vis-foo`. A chart may reuse another
-  chart's query output when it needs exactly the same rows (say so in the
-  spec's header comment).
+- Standalone charts: name the query file and spec file after the chart:
+  `queries/foo.sql` ↔ `src/charts/foo-spec.ts` ↔ container `#vis-foo`.
 - Each spec file starts with a comment explaining what the chart shows and
   which query feeds it.
-- Specs use `"width": "container"` with `autosize: fit` unless the chart needs
-  fixed cell sizes (e.g. the heatmap uses `step` sizing for square cells).
+- Specs use `"width": "container"` with `autosize: fit-x` unless the chart
+  needs fixed cell sizes (e.g. the calendar uses `step` sizing).
 - Course colors live in `src/constants/course-colors.ts`, and stripe patterns
   for class overlays in `src/styles/course-patterns.ts`. Reuse them.
 - Leg colors: To campus `#2563eb`, To home `#dc2626`.
@@ -79,8 +78,11 @@ Run `npm run query` on its own to regenerate the JSON.
   instead of leaving a gap.
 - The author avoids line charts and interpolation, since collection days are
   irregular. Prefer discrete marks (dots, bars, rects).
-- Font: ABC Areal Mono (`src/assets/fonts`), applied globally in
-  `src/style.css`.
+- Font: ABC Areal Mono (`src/assets/fonts`), forced on all text, chart text
+  included, in `src/style.css`. Vega measures text in its own configured
+  font, so pass the same font in the embed `config` and wait for
+  `document.fonts.load` before embedding, or axis labels get clipped (the
+  explorer does this; older pages don't yet).
 - Verify with `npx tsc --noEmit` and `npm run build` (the >500 kB chunk
   warning is expected).
 
@@ -102,17 +104,48 @@ Run `npm run query` on its own to regenerate the JSON.
 - Route usage: to campus is almost always `226 → Blue Line`. Returns vary:
   `Blue Line →` 226 (most), 100, 85A, or 270.
 
-## Current charts
+## Commute explorer (Assignment 4, `index.html`)
+
+One page of coordinated views over one shared state. Separate dashboard
+charts (heatmap, downtime, time away, etc.) were replaced by it; they're in
+git history before this change (e.g. commit `ee9742e`).
+
+- **Data:** `queries/days.sql` has one row per weekday cell (with
+  `has_data`), holding every per-day measure, the first class, and the
+  outbound/return route. Plus `vehicle-sequence.json` (rides, for the
+  details panel) and `class-overlay.json` (timeline overlay).
+- **State:** `src/explorer/store.ts` holds metric, weekdays, compare groups,
+  date range (timestamps), route filter, and selected day. It's mirrored in
+  the URL hash (`src/explorer/url-state.ts`), so every view can be linked.
+- **Derivation:** `src/explorer/derive.ts` turns state + data into each
+  view's rows. **All filtering lives here**, so views can't disagree. Rows
+  carry `visible` and `selected` flags; specs only style by them.
+- **Rendering:** `src/pages/dashboard.ts` embeds each spec once, then on every
+  state change pushes rows into the specs' named datasets
+  (`view.data(...)`) in a serialized render queue. Clicks are read with
+  `view.addEventListener('click', …)` on each mark's datum: a `day` selects
+  a day, a `kind: 'route-band'` row toggles the route filter. The brush is
+  read from the `range` selection signal.
+- **Highlight, don't hide:** overview views (calendar, distribution, routes)
+  fade filtered-out days; only the timeline (a detail view) hides them.
+- The calendar's color scale type differs for downtime (diverging around
+  0) and durations (sequential); Vega-Lite can't switch scale type at
+  runtime, so the page re-embeds the calendar when that changes.
+
+| View | Spec (`src/charts/explorer/`) | Interaction | Question |
+|---|---|---|---|
+| Controls: measure, weekday chips, compare groups, active filter chips, reset | `src/explorer/controls.ts` | filter, dynamic measure | all |
+| Date range strip | `date-range-spec.ts` | brush filters every view | Q3 |
+| Calendar heatmap (weekday × week, tinted by measure) | `calendar-spec.ts` | click selects day | Q3 |
+| Measure by weekday / by group (strip plot, medians) + compare summary | `distribution-spec.ts` | click selects day; compare mode | Q1, Q3, Q4 |
+| Leg duration by route | `routes-spec.ts` | click row filters by route; click dot selects day | Q2 |
+| Selected day details (times, rides, downtime, vs. weekday median) | `src/explorer/details.ts` | details on demand | all |
+| Commute timeline (Gantt + class overlay) | `timeline-spec.ts` | click selects day | Q1, Q4 |
+
+## Other charts
 
 | Chart | Page | Query | Question |
 |---|---|---|---|
-| Commute timeline (Gantt-like, with class overlay) | dashboard | `commute-intervals`, `class-overlay` | Q1, Q4 |
-| Weekly course schedule | dashboard | `course-schedule` | context |
-| Commute heatmap (GitHub-style, weekday × week, tint = total minutes) | dashboard | `commute-heatmap` | Q3 |
-| Downtime before first class (strip plot by weekday, median tick, zero line) | dashboard | `downtime-before-class` | Q4 |
-| Leg duration by route (dots per line sequence, median tick, colored by leg) | dashboard | `route-durations` | Q2 |
-| Total commute by weekday (strip plot, median tick) | dashboard | `commute-heatmap` (shared with the heatmap) | Q3 |
-| Time away from home (bars from zero: to campus / on campus / to home, median rule, sort toggle) | dashboard | `time-away` | Q1 |
 | Vehicle sequence per day | exploratory | `vehicle-sequence` | Q2 |
 | Line frequency (pie) | exploratory | `line-frequency` | context |
 | Commute legs, to campus vs. to home (grouped bars, weekday sort toggle) | exploratory | `commute-legs` | Q3 |

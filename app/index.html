@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CS 424 - Commute Visualization Dashboard</title>
+    <title>CS 424 - Commute Explorer</title>
   </head>
   <body>
     <header>
@@ -11,42 +11,49 @@
         <a href="/exploratory.html" class="nav-link">Exploratory Visualizations →</a>
         <a href="/study.html" class="nav-link">User Study →</a>
       </nav>
-      <h1>Commute Visualization Dashboard</h1>
+      <h1>Commute Explorer</h1>
+      <p class="subtitle">
+        My commutes between home and UIC. Filter and select in any view; every
+        view updates together.
+      </p>
     </header>
-    <main class="dashboard">
-      <section class="chart-section">
-        <h2>Commute timeline</h2>
-        <div class="chart-container" id="vis-commute-timeline"></div>
+
+    <section class="controls" id="controls">
+      <div class="date-range">
+        <span class="control-label">Dates <span class="hint">(drag to filter, click outside to clear)</span></span>
+        <div class="chart-container" id="vis-date-range"></div>
+      </div>
+    </section>
+
+    <main class="explorer">
+      <section class="panel">
+        <h2>Calendar: <span data-metric-label></span></h2>
+        <p class="hint">Faded cells are filtered out. Click a day to select it.</p>
+        <div id="vis-calendar"></div>
       </section>
 
-      <section class="chart-section">
-        <h2>Weekly course schedule</h2>
-        <div class="chart-container" id="vis-course-schedule"></div>
+      <section class="panel">
+        <h2><span data-metric-label></span> by <span id="distribution-by">weekday</span></h2>
+        <p class="hint">Each dot is a day; ticks are medians of the days shown. Click a dot to select a day.</p>
+        <div class="chart-container" id="vis-distribution"></div>
+        <div class="compare-summary" id="compare-summary" hidden></div>
       </section>
 
-      <section class="chart-section">
-        <h2>Commute heatmap</h2>
-        <div class="chart-container" id="vis-commute-heatmap"></div>
-      </section>
-
-      <section class="chart-section">
-        <h2>Total commute by weekday</h2>
-        <div class="chart-container" id="vis-commute-by-weekday"></div>
-      </section>
-
-      <section class="chart-section">
-        <h2>Downtime before first class</h2>
-        <div class="chart-container" id="vis-downtime-before-class"></div>
-      </section>
-
-      <section class="chart-section">
+      <section class="panel">
         <h2>Leg duration by route</h2>
-        <div class="chart-container" id="vis-route-durations"></div>
+        <p class="hint">Click a row to show only days on that route; click it again to clear. Click a dot to select a day.</p>
+        <div class="chart-container" id="vis-routes"></div>
       </section>
 
-      <section class="chart-section">
-        <h2>Time away from home</h2>
-        <div class="chart-container" id="vis-time-away"></div>
+      <section class="panel">
+        <h2>Selected day</h2>
+        <div class="day-details" id="day-details"></div>
+      </section>
+
+      <section class="panel panel-wide">
+        <h2>Commute timeline</h2>
+        <p class="hint">Only days that pass the filters. Click a bar to select a day.</p>
+        <div class="chart-container" id="vis-timeline"></div>
       </section>
     </main>
     <script type="module" src="/src/pages/dashboard.ts"></script>
