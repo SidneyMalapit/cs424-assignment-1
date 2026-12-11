@@ -37,3 +37,37 @@ main {
   width: 100%;
   min-width: 500px;
 }
+
+header {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+}
+
+.nav-link {
+  float: right;
+  padding: 8px 16px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+.nav-link:hover {
+  background: #e5e7eb;
+}
+
+/* Dashboard: charts side by side, wrapping on narrow screens */
+main.dashboard {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: none;
+}
+
+main.dashboard > .chart-container {
+  flex: 1 1 480px;
+  min-width: 480px;
+  max-width: 100%;
+}
