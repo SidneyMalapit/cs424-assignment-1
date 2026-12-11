@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS 424 - Commute Study</title>
+  </head>
+  <body>
+    <header>
+      <h1>Commute durations</h1>
+      <p>
+        Each pair of bars is one commute day: the trip to campus and the trip
+        back home, in minutes.
+      </p>
+      <p class="study-hint" hidden>Use the buttons above the chart to choose which weekday to show.</p>
+    </header>
+    <main>
+      <!-- Shown when no ?condition= is given: links for the researcher -->
+      <nav class="study-chooser" hidden>
+        <p>Choose a condition:</p>
+        <ul>
+          <li><a href="?condition=static">Static</a> (small multiples by weekday)</li>
+          <li><a href="?condition=interactive">Interactive</a> (weekday filter)</li>
+        </ul>
+      </nav>
+      <div id="study-filter" class="study-filter"></div>
+      <div class="chart-container" id="vis-study"></div>
+    </main>
+    <script type="module" src="/src/pages/study.ts"></script>
+  </body>
+</html>

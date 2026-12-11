@@ -5,7 +5,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        exploratory: 'exploratory.html'
+        exploratory: 'exploratory.html',
+        study: 'study.html'
       }
     }
   }

@@ -34,13 +34,15 @@ Domain questions the charts are designed around (from
 
 ## App architecture (`app/`)
 
-Vite + TypeScript + Vega-Lite (rendered with `vega-embed`), with two pages:
+Vite + TypeScript + Vega-Lite (rendered with `vega-embed`), with three pages:
 
 - `index.html` → `src/pages/dashboard.ts`: the main dashboard, a CSS grid with
   at most two columns (one below 1040px)
 - On both pages, each chart sits in a `<section class="chart-section">` with
   an `<h2>` title. Specs don't set their own titles.
 - `exploratory.html` → `src/pages/exploratory.ts`: exploratory charts
+- `study.html` → `src/pages/study.ts`: the Assignment 3 user study page (see
+  below)
 
 Data flows through DuckDB at build time, not in the browser:
 
@@ -114,6 +116,28 @@ Run `npm run query` on its own to regenerate the JSON.
 | Vehicle sequence per day | exploratory | `vehicle-sequence` | Q2 |
 | Line frequency (pie) | exploratory | `line-frequency` | context |
 | Commute legs, to campus vs. to home (grouped bars, weekday sort toggle) | exploratory | `commute-legs` | Q3 |
+
+## User study (Assignment 3)
+
+Assignment 3 compares a static and an interactive version of one Assignment 2
+chart, the commute durations chart, in a within-subject study (10+
+participants, accuracy and completion time).
+
+- Page: `study.html?condition=static` or `?condition=interactive`. With no
+  condition, it shows links to both.
+- Spec: `src/charts/study-commute-legs-spec.ts`. Static = small multiples,
+  one panel per weekday (three columns, so no scrolling). Interactive = one
+  chart with a weekday radio filter ("All days" by default).
+- Data: `queries/study-commute-legs.sql` reads the frozen
+  `app/data/study/timestamps.csv`, not the live data.
+- Fairness rules: both versions share marks, colors, bar width (28px per
+  date), panel height, and a fixed 0–180 min y scale. Tooltips and the
+  export menu are off in both, so the weekday filter is the only
+  difference. Don't add interactions to one version only.
+- Once the main study starts, don't change the specs, the page, or the
+  snapshot.
+- Not built yet: the task protocol (tasks, expected answers,
+  counterbalancing) and a harness that times and records answers to CSV.
 
 ## Planned / recommended charts
 

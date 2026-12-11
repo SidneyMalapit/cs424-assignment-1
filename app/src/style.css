@@ -74,3 +74,21 @@ main.dashboard {
 main.dashboard .chart-container {
   min-width: 480px;
 }
+
+/* User study page */
+.study-hint {
+  font-weight: bold;
+}
+
+.study-filter .vega-bind {
+  font-size: 1rem;
+}
+
+.study-filter .vega-bind label {
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.study-filter .vega-bind input[type="radio"] {
+  margin-right: 4px;
+}
