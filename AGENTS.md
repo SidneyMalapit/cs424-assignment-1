@@ -104,20 +104,18 @@ Run `npm run query` on its own to regenerate the JSON.
 | Line frequency (pie) | exploratory | `line-frequency` | context |
 | Commute legs, to campus vs. to home (grouped bars, weekday sort toggle) | exploratory | `commute-legs` | Q3 |
 | Downtime before first class (strip plot by weekday, median tick, zero line) | exploratory | `downtime-before-class` | Q4 |
+| Leg duration by route (dots per line sequence, median tick, colored by leg) | exploratory | `route-durations` | Q2 |
 
 ## Planned / recommended charts
 
 Not yet implemented, in priority order:
 
-1. **Leg duration by route (Q2):** duration per leg grouped by line
-   sequence. Use individual dots, not box plots (alternate routes have only
-   1–4 days each).
-2. **Total commute by weekday dot plot (Q3):** a position-based companion to
+1. **Total commute by weekday dot plot (Q3):** a position-based companion to
    the heatmap, with a median tick per weekday.
-3. **Time away from home (Q1):** bars aligned at zero, split into travel to
+2. **Time away from home (Q1):** bars aligned at zero, split into travel to
    campus / on campus / travel home.
-4. **Departure time vs. duration scatter:** checks rush-hour effects.
-5. **Duration over the semester:** dots against date, unconnected.
+3. **Departure time vs. duration scatter:** checks rush-hour effects.
+4. **Duration over the semester:** dots against date, unconnected.
 
 ## Git
 

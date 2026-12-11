@@ -3,6 +3,7 @@ import embed from 'vega-embed'
 import { commuteLegsSpec } from '../charts/commute-legs-spec'
 import { downtimeBeforeClassSpec } from '../charts/downtime-before-class-spec'
 import { lineFrequencySpec } from '../charts/line-frequency-spec'
+import { routeDurationsSpec } from '../charts/route-durations-spec'
 import { vehicleSequenceSpec } from '../charts/vehicle-sequence-spec'
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -10,6 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     embed('#vis-vehicle-sequence', vehicleSequenceSpec as any, { actions: false }),
     embed('#vis-line-frequency', lineFrequencySpec as any, { actions: false }),
     embed('#vis-commute-legs', commuteLegsSpec as any, { actions: false }),
-    embed('#vis-downtime-before-class', downtimeBeforeClassSpec as any, { actions: false })
+    embed('#vis-downtime-before-class', downtimeBeforeClassSpec as any, { actions: false }),
+    embed('#vis-route-durations', routeDurationsSpec as any, { actions: false })
   ])
 })
