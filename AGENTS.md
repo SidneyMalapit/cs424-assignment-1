@@ -136,8 +136,11 @@ participants, accuracy and completion time).
   difference. Don't add interactions to one version only.
 - Once the main study starts, don't change the specs, the page, or the
   snapshot.
-- Not built yet: the task protocol (tasks, expected answers,
-  counterbalancing) and a harness that times and records answers to CSV.
+- The study design (hypotheses, tasks A/B with two variants each,
+  expected answers, groups G1–G4, procedure, CSV columns) is in
+  `assignment-3/docs/PROCESS_DOCUMENTATION.md` under T2. The expected
+  answers are computed from the frozen snapshot.
+- Not built yet: a harness that times and records answers to CSV.
 
 ## Planned / recommended charts
 
