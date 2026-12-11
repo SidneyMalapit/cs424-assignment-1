@@ -1,0 +1,39 @@
+@font-face {
+  font-family: 'ABC Areal Mono Variable';
+  src: url('./assets/fonts/ABCArealMonoVariable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+body, text, .vega-embed, .vega-embed *, .vega-bindings, .vega-bindings *, .vega-tooltip, .vega-tooltip * {
+  font-family: 'ABC Areal Mono Variable', 'Courier New', monospace !important;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-section h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.chart-container {
+  width: 100%;
+  min-width: 500px;
+}
