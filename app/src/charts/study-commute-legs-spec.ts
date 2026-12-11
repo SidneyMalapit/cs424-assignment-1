@@ -78,7 +78,10 @@ export const studyStaticSpec = {
   },
   "columns": 3,
   "spec": panel,
-  "resolve": { "scale": { "x": "independent" } },
+  // Each panel has its own dates, so both the date scale and the to campus /
+  // to home offset within each date must be per panel. A shared offset scale
+  // collapses the bars to hairlines drawn on top of each other.
+  "resolve": { "scale": { "x": "independent", "xOffset": "independent" } },
   "spacing": 24,
   "config": config
 } as const
