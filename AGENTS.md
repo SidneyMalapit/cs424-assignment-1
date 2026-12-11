@@ -104,13 +104,13 @@ Run `npm run query` on its own to regenerate the JSON.
 | Commute timeline (Gantt-like, with class overlay) | dashboard | `commute-intervals`, `class-overlay` | Q1, Q4 |
 | Weekly course schedule | dashboard | `course-schedule` | context |
 | Commute heatmap (GitHub-style, weekday × week, tint = total minutes) | dashboard | `commute-heatmap` | Q3 |
+| Downtime before first class (strip plot by weekday, median tick, zero line) | dashboard | `downtime-before-class` | Q4 |
+| Leg duration by route (dots per line sequence, median tick, colored by leg) | dashboard | `route-durations` | Q2 |
+| Total commute by weekday (strip plot, median tick) | dashboard | `commute-heatmap` (shared with the heatmap) | Q3 |
+| Time away from home (bars from zero: to campus / on campus / to home, median rule, sort toggle) | dashboard | `time-away` | Q1 |
 | Vehicle sequence per day | exploratory | `vehicle-sequence` | Q2 |
 | Line frequency (pie) | exploratory | `line-frequency` | context |
 | Commute legs, to campus vs. to home (grouped bars, weekday sort toggle) | exploratory | `commute-legs` | Q3 |
-| Downtime before first class (strip plot by weekday, median tick, zero line) | exploratory | `downtime-before-class` | Q4 |
-| Leg duration by route (dots per line sequence, median tick, colored by leg) | exploratory | `route-durations` | Q2 |
-| Total commute by weekday (strip plot, median tick) | exploratory | `commute-heatmap` (shared with the heatmap) | Q3 |
-| Time away from home (bars from zero: to campus / on campus / to home, median rule, sort toggle) | exploratory | `time-away` | Q1 |
 
 ## Planned / recommended charts
 
