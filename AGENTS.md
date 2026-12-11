@@ -108,15 +108,14 @@ Run `npm run query` on its own to regenerate the JSON.
 | Downtime before first class (strip plot by weekday, median tick, zero line) | exploratory | `downtime-before-class` | Q4 |
 | Leg duration by route (dots per line sequence, median tick, colored by leg) | exploratory | `route-durations` | Q2 |
 | Total commute by weekday (strip plot, median tick) | exploratory | `commute-heatmap` (shared with the heatmap) | Q3 |
+| Time away from home (bars from zero: to campus / on campus / to home, median rule, sort toggle) | exploratory | `time-away` | Q1 |
 
 ## Planned / recommended charts
 
 Not yet implemented, in priority order:
 
-1. **Time away from home (Q1):** bars aligned at zero, split into travel to
-   campus / on campus / travel home.
-2. **Departure time vs. duration scatter:** checks rush-hour effects.
-3. **Duration over the semester:** dots against date, unconnected.
+1. **Departure time vs. duration scatter:** checks rush-hour effects.
+2. **Duration over the semester:** dots against date, unconnected.
 
 ## Git
 
