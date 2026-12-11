@@ -156,3 +156,195 @@ Without study results, I can't say whether these changes actually
 make the analysis faster or more accurate. Running the Assignment 3
 study as designed, or a similar one comparing the explorer to the old
 single-filter chart, would be the way to test that.
+
+## T2: Findings
+
+All numbers below come from the 40 commute days I collected
+(Sep 16 – Nov 24), through the same per-day data the explorer uses
+(`app/queries/days.sql`). Each finding links to the explorer view
+behind it; the links work with `npm run dev` running.
+
+### Finding 1: When I'm late to class, it's because I left home late, not because the trip was slow (Q4)
+
+**Question:** How much downtime do I usually have before my first
+class, and what makes me late when I don't have any?
+
+**Process:** I set the measure to downtime
+([`/#metric=downtime_min`](http://localhost:5173/#metric=downtime_min)).
+Late days show up as red cells in the calendar and as dots left of
+the zero line in the weekday plot. Clicking each one opened its
+details, where I compared when I left home with how long the trip
+took. Then I filtered to Tuesdays and Thursdays, the days with a
+9:30 class.
+
+**Finding:** I arrived after my first class started on **8 of 39**
+class days. Five of them were 9:30 Tuesday/Thursday classes (four
+were Thursdays). On those days, when I left home matters much more
+than the trip itself:
+
+| Tue/Thu, leaving home… | Days | Late | Median downtime | Median trip |
+|---|---|---|---|---|
+| by 8:15 | 17 | 2 (by 6 and 11 min) | 39 min early | 64 min |
+| after 8:15 | 3 | 3 (by 89–144 min) | 103 min late | 87 min |
+
+The two small late arrivals were both slow trips (89 and 99 min,
+against a typical 64). The three large ones were late departures:
+two of those trips took an ordinary 75 and 87 minutes. The clearest
+case is Monday, Nov 23, when I left home at 11:30, after my 11:00
+class had already started.
+
+![Downtime measure, Nov 23 selected](./img/finding1-downtime.png)
+
+**Interpretation and limitations:** Lateness comes in two kinds:
+a few minutes from a slow trip, and an hour or more from leaving
+late. Leaving by about 8:15 on Tue/Thu almost always gets me there
+with time to spare. The data can't tell why I left late: some of
+those days I may have meant to miss the lecture, or a class may have
+been cancelled, and neither is recorded. Downtime is also measured
+against the scheduled start time, not when class actually started.
+
+### Finding 2: No weekday is slower than the others, but Tuesdays vary the most, mostly on the trip home (Q3)
+
+**Question:** Are certain days more prone to variation in my
+commute?
+
+**Process:** In compare mode
+([`/#compare=1`](http://localhost:5173/#compare=1)), I compared my
+two class schedules (Tue + Thu vs. Mon + Wed) using the summary
+under the weekday plot. Then I looked at the spread of each
+weekday's row in the weekday plot, and switched the measure between
+the trip to campus and the trip home
+([`/#metric=to_home_min`](http://localhost:5173/#metric=to_home_min))
+to see which leg the variation comes from. Clicking the darkest
+calendar cells showed what the outlier days had in common.
+
+**Finding:** Typical commutes are almost the same every weekday, so
+no day is reliably slower. The two schedules differ by only 5
+minutes in median total commute (155 vs. 160 min). What differs is
+how much the days vary:
+
+| Weekday | Days | Median total | Range | Interquartile range |
+|---|---|---|---|---|
+| Mon | 9 | 162 min | 135–185 | 28 min |
+| Tue | 10 | 160.5 min | 125–218 | 38.5 min |
+| Wed | 10 | 156 min | 134–246 | 23.75 min |
+| Thu | 10 | 150.5 min | 131–216 | 16 min |
+
+Tuesdays vary the most from day to day. Wednesday has the widest
+range, but only because of two extreme days (Sep 30 and Nov 18).
+Without them, its interquartile range is 16.75 min, as tight as
+Thursday's. So Wednesdays are usually consistent, with rare
+very bad days, while Tuesdays vary constantly.
+
+Most of the variation comes from the trip home: its standard
+deviation is 22.8 min, against 15.7 min for the trip to campus. The
+three longest trips home (175, 146, and 133 min) all left campus in
+the afternoon, between 14:21 and 15:59.
+
+![Trip home measure, Nov 18 selected](./img/finding2-trip-home.png)
+
+This also confirms an observation from Assignment 2, where the trip
+to campus was longer than the trip home on 7 of 26 days (27%). With
+40 days, it's 11 of 40 (28%), so the pattern held up.
+
+**Interpretation:** Tuesdays end up being the most variable in
+terms of the time it takes for me to get back home. While my
+class schedule lists a class that lasts until 6:40 pm, the
+instructor usually ends the class before the true ending time,
+sometimes up to 3 hours before class end. On Tuesdays, the
+instructor usually kept our class until late, usually after 5:30
+pm. This matters since the bus which takes me straight from
+Jefferson Park to my house (the PACE 226) has its last northbound
+trip around 6:20 pm. If that bus is not available, I'd have to
+take two buses back to my house, but I instead ride a bus north
+(either the PACE Pulse Milwaukee or CTA 85A) and wait for
+someone to pick me up and bring me home.
+
+### Finding 3: Which way I go home depends on when I leave, and only the 85A is reliably slower (Q2)
+
+**Question:** Which routes end up taking the longest?
+
+**Process:** In the route plot, I clicked each route home to filter
+every view to the days I took it, e.g. the 85A
+([link](http://localhost:5173/#route=To+home%7CBlue+Line+%E2%86%92+85A)),
+and read when I left campus from the timeline.
+
+**Finding:** My route home is decided by the time I leave. Every
+time I left campus at 18:00 or later (8 days), I took the 100, 270,
+or 85A, and never the 226. Before 18:00, I almost always took the
+226. The evening routes aren't slower, though:
+
+| Route home | Days | Median | Range | Left campus |
+|---|---|---|---|---|
+| Blue Line → 226 | 27 | 79 min | 65–175 | 13:51–17:36 |
+| Blue Line → 100 | 4 | 78.5 min | 68–86 | 18:15–19:14 |
+| Blue Line → 270 | 3 | 79 min | 72–94 | 18:00–19:03 |
+| Blue Line → 85A | 3 | 112 min | 98–116 | 16:06–18:34 |
+| Blue Line → 226 → 226 | 2 | 129 min | 112–146 | 15:40–15:59 |
+
+The 85A is the only alternative that's consistently slower, by
+about half an hour. The two days I rode two 226 buses in a row were
+also slow. Those days were when I stopped by King Pho
+(5414 W Devon Ave, Chicago, IL 60646) and boarded another 226 bus
+back home after finishing.
+
+![Filtered to days I took the 85A home](./img/finding3-route-85a.png)
+
+**Interpretation and limitations:** If I'm leaving in the evening,
+the 100 and the 270 are as good as my usual 226, and the 85A is the
+one to avoid. But route and time of day are tied together: the 100
+and 270 might be fast because evening traffic is lighter, not
+because they're better routes, and with this data I can't separate
+the two. The alternatives also have only 3–4 days each.
+
+### Finding 4: My time away depends on my schedule and on how long I stay afterward (Q1)
+
+**Question:** How long am I away from home on days I commute to
+campus?
+
+**Process:** I set the measure to time away from home
+([`/#metric=time_away_min`](http://localhost:5173/#metric=time_away_min)),
+then compared weekdays in the weekday plot. To see why Monday and
+Wednesday looked alike, I filtered to those two days and compared
+when the trip home (red) started with when classes end in the
+timeline's class overlay.
+
+**Finding:**
+
+| Weekday | Median time away | Last class ends | When I usually leave campus |
+|---|---|---|---|
+| Tue | 11h 58m | 18:40 | about 15 min before it ends |
+| Thu | 9h 40m | 15:40 | about 1h 20m after |
+| Mon | 9h 12m | 18:40 | about 2h 15m before |
+| Wed | 9h 08m | 12:15 | about 3h 45m after |
+
+Tuesday is by far my longest day. Wednesday is the surprise: I have
+one class, and it ends at 12:15, yet I'm away about as long as on
+Monday, because I usually stay on campus almost four hours after
+class. That matches what I expected in Assignment 1 about spending
+time with friends after class. On Mondays, I usually leave well
+before DES 420's scheduled 18:40 end.
+
+![Time away, Mondays and Wednesdays, with the class overlay](./img/finding4-time-away.png)
+
+**Interpretation and limitations:** My time away is driven as much
+by what I choose to do after class as by the class schedule.
+Wednesdays could be my shortest day if I went home after class. The
+comparison uses scheduled class times, though, not when classes
+actually ended (a long studio class may end early, which would
+explain Mondays). The data also doesn't record what I did with the
+extra time on campus.
+
+### What the data couldn't answer: where on a route the time goes
+
+I wanted to know which part of a slow trip makes it slow: the Blue
+Line, the bus, or waiting to transfer. My timestamps only mark the
+start and end of each leg (leave home, arrive at school, leave
+school, arrive home), not each vehicle. So a 175-minute trip home
+can't be split into its parts, which is also why Finding 3 compares
+whole routes rather than lines. Recording a timestamp at every
+transfer would fix this.
+
+The data also can't explain outlier days (I didn't record delays or
+weather), and it says almost nothing about Fridays, since I only
+commuted on one.
