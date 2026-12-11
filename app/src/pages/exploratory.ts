@@ -1,11 +1,13 @@
 import '../style.css'
 import embed from 'vega-embed'
 import { commuteLegsSpec } from '../charts/commute-legs-spec'
+import { lineFrequencySpec } from '../charts/line-frequency-spec'
 import { vehicleSequenceSpec } from '../charts/vehicle-sequence-spec'
 
 document.addEventListener('DOMContentLoaded', async () => {
   await Promise.all([
     embed('#vis-vehicle-sequence', vehicleSequenceSpec as any, { actions: false }),
+    embed('#vis-line-frequency', lineFrequencySpec as any, { actions: false }),
     embed('#vis-commute-legs', commuteLegsSpec as any, { actions: false })
   ])
 })
