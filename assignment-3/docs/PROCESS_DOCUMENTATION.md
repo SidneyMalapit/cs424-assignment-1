@@ -14,3 +14,16 @@ necessary for a certain visualization. In essence,
 The queries will only run once on prebuild.
 
 ## T1: Interaction
+
+In implementing interaction, I chose to build off one of the
+exploratory visualizations, the commute duration bar chart. The
+static version of the visualization(s) splits the full chart by
+weekday (Monday, Tuesday, Wednesday...) into multiple bar
+charts, while the interactive version allows the user to choose
+which weekday they want to focus on, and shows it in one bar
+chart.
+
+The interactive version appeared to be useful for direct
+comparison between charts, but filtering by weekday seemed
+slightly restrictive. The static version allows for the user to
+see each chart at once.
