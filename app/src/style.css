@@ -57,17 +57,20 @@ header {
   background: #e5e7eb;
 }
 
-/* Dashboard: charts side by side, wrapping on narrow screens */
+/* Dashboard: at most two charts per row, one per row on narrow screens */
 main.dashboard {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   max-width: none;
 }
 
+@media (min-width: 1040px) {
+  main.dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 main.dashboard > .chart-container {
-  flex: 1 1 480px;
   min-width: 480px;
-  max-width: 100%;
 }
