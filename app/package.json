@@ -4,11 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "query": "node scripts/run-queries.ts",
+    "predev": "npm run query",
     "dev": "vite",
+    "prebuild": "npm run query",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@duckdb/node-api": "^2.0.1-r.1",
+    "@types/node": "^24.19.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.2"
   },
