@@ -1,9 +1,13 @@
 import '../style.css'
 import embed from 'vega-embed'
 import { commuteTimelineSpec } from '../charts/commute-timeline-spec'
+import { courseScheduleSpec } from '../charts/course-schedule-spec'
 import { injectCoursePatterns } from '../styles/course-patterns'
 
 document.addEventListener('DOMContentLoaded', async () => {
   injectCoursePatterns()
-  await embed('#vis-commute-timeline', commuteTimelineSpec as any, { actions: false })
+  await Promise.all([
+    embed('#vis-commute-timeline', commuteTimelineSpec as any, { actions: false }),
+    embed('#vis-course-schedule', courseScheduleSpec as any, { actions: false })
+  ])
 })
