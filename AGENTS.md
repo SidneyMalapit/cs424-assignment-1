@@ -57,7 +57,9 @@ Run `npm run query` on its own to regenerate the JSON.
   the specs to marks, encodings, and interaction. Reuse the shared views and
   macros; add new shared ones to `queries/shared/views.sql`.
 - Name the query file and spec file after the chart: `queries/foo.sql` ↔
-  `src/charts/foo-spec.ts` ↔ container `#vis-foo`.
+  `src/charts/foo-spec.ts` ↔ container `#vis-foo`. A chart may reuse another
+  chart's query output when it needs exactly the same rows (say so in the
+  spec's header comment).
 - Each spec file starts with a comment explaining what the chart shows and
   which query feeds it.
 - Specs use `"width": "container"` with `autosize: fit` unless the chart needs
@@ -105,17 +107,16 @@ Run `npm run query` on its own to regenerate the JSON.
 | Commute legs, to campus vs. to home (grouped bars, weekday sort toggle) | exploratory | `commute-legs` | Q3 |
 | Downtime before first class (strip plot by weekday, median tick, zero line) | exploratory | `downtime-before-class` | Q4 |
 | Leg duration by route (dots per line sequence, median tick, colored by leg) | exploratory | `route-durations` | Q2 |
+| Total commute by weekday (strip plot, median tick) | exploratory | `commute-heatmap` (shared with the heatmap) | Q3 |
 
 ## Planned / recommended charts
 
 Not yet implemented, in priority order:
 
-1. **Total commute by weekday dot plot (Q3):** a position-based companion to
-   the heatmap, with a median tick per weekday.
-2. **Time away from home (Q1):** bars aligned at zero, split into travel to
+1. **Time away from home (Q1):** bars aligned at zero, split into travel to
    campus / on campus / travel home.
-3. **Departure time vs. duration scatter:** checks rush-hour effects.
-4. **Duration over the semester:** dots against date, unconnected.
+2. **Departure time vs. duration scatter:** checks rush-hour effects.
+3. **Duration over the semester:** dots against date, unconnected.
 
 ## Git
 
